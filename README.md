@@ -14,5 +14,5 @@
 
 인코더·디코더 → 포지셔널 인코딩 → 어텐션 → 셀프 어텐션 → 멀티헤드 → 최종 결과 → 학습 과정
 Attention메커니즘을 한국의 학생들이 보다 쉽게 이해할 수 있도록 구현한 시뮬레이션 사이트(일종의 explainer)
-
+<a href="https://roughkyo.github.io/attension_simul/"> (클릭)Attention Explainer </a>
 오류발생시 roughkyo@gmail.com로 회신 부탁드립니다.
