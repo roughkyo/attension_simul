@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,23 +20,41 @@
       --primary: #5865f2;
       --primary-hover: #4752c4;
       --green: #35ed7e;
-      --green-dark: #16c65b;
+      --green-ink: #0f763d;
       --magenta: #ec48bd;
       --violet: #794bc4;
-      --link: #00b0f4;
+      --link: #0284c7;
 
-      /* Surfaces */
-      --canvas: #0a0d3a;
-      --surface-indigo: #1e2353;
-      --surface-indigo-soft: rgba(30, 35, 83, 0.72);
-      --surface-onyx: #23272a;
-      --surface-black: #000000;
+      /* Light (기본모드) Surfaces */
+      --canvas: #ffffff;
+      --surface-indigo: #f3f5ff;
+      --surface-indigo-border: rgba(88, 101, 242, 0.22);
+      --surface-onyx: #f8f9fc;
+      --surface-onyx-border: rgba(15, 23, 42, 0.12);
+      --surface-showcase: #eef1ff;
+      --surface-sub: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-border: rgba(15, 23, 42, 0.08);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+      --dock-border: rgba(88, 101, 242, 0.25);
 
-      /* Text */
-      --ink: #ffffff;
-      --ink-soft: rgba(255, 255, 255, 0.8);
-      --ink-muted: rgba(255, 255, 255, 0.62);
+      /* Light Text */
+      --ink: #0a0d3a;
+      --ink-soft: #334155;
+      --ink-muted: #475569;
       --ink-dark: #000000;
+      --ctx-highlight-text: #067a3b;
+      --ctx-highlight-bg: rgba(53, 237, 126, 0.22);
+      --masked-bg: repeating-linear-gradient(
+        -45deg,
+        rgba(236, 72, 189, 0.16),
+        rgba(236, 72, 189, 0.16) 6px,
+        #fff5fb 6px,
+        #fff5fb 12px
+      );
+      --masked-text: #9d174d;
+      --wordmark-color: rgba(10, 13, 58, 0.08);
+      --mesh-opacity: 0.22;
 
       /* Radius Scale */
       --rounded-xs: 6px;
@@ -61,6 +79,42 @@
       /* Fonts */
       --font-display: "Space Grotesk", "Pretendard Variable", system-ui, sans-serif;
       --font-body: "Plus Jakarta Sans", "Pretendard Variable", system-ui, sans-serif;
+      --glow-violet: 0 12px 48px rgba(88, 101, 242, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --link: #00b0f4;
+      --green-ink: #35ed7e;
+
+      /* Dark (다크모드) Surfaces */
+      --canvas: #0a0d3a;
+      --surface-indigo: #1e2353;
+      --surface-indigo-border: rgba(255, 255, 255, 0.12);
+      --surface-onyx: #23272a;
+      --surface-onyx-border: rgba(255, 255, 255, 0.14);
+      --surface-showcase: #000000;
+      --surface-sub: rgba(10, 13, 58, 0.72);
+      --nav-bg: rgba(10, 13, 58, 0.86);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --dock-bg: rgba(10, 13, 58, 0.92);
+      --dock-border: rgba(255, 255, 255, 0.18);
+
+      /* Dark Text */
+      --ink: #ffffff;
+      --ink-soft: rgba(255, 255, 255, 0.82);
+      --ink-muted: rgba(255, 255, 255, 0.64);
+      --ctx-highlight-text: #35ed7e;
+      --ctx-highlight-bg: rgba(53, 237, 126, 0.18);
+      --masked-bg: repeating-linear-gradient(
+        -45deg,
+        rgba(236, 72, 189, 0.25),
+        rgba(236, 72, 189, 0.25) 6px,
+        rgba(10, 13, 58, 0.85) 6px,
+        rgba(10, 13, 58, 0.85) 12px
+      );
+      --masked-text: #ffd1f1;
+      --wordmark-color: rgba(255, 255, 255, 0.14);
+      --mesh-opacity: 1;
       --glow-violet: 0 3px 68px rgba(69, 42, 124, 0.28);
     }
 
@@ -100,12 +154,14 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
+      opacity: var(--mesh-opacity);
       background:
         radial-gradient(65% 55% at 15% 12%, rgba(88, 101, 242, 0.42) 0%, transparent 65%),
         radial-gradient(55% 50% at 85% 18%, rgba(236, 72, 189, 0.34) 0%, transparent 62%),
         radial-gradient(60% 55% at 52% 82%, rgba(121, 75, 196, 0.3) 0%, transparent 70%),
-        var(--canvas);
+        transparent;
       animation: meshDrift 18s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease;
     }
 
     @keyframes meshDrift {
@@ -138,10 +194,10 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(10, 13, 58, 0.86);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--nav-border);
     }
 
     .nav-inner {
@@ -211,7 +267,7 @@
       width: 44px;
       height: 44px;
       border-radius: var(--rounded-lg);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--surface-indigo-border);
       background: var(--surface-indigo);
       color: var(--ink);
       align-items: center;
@@ -219,10 +275,39 @@
       cursor: pointer;
     }
 
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: var(--rounded-pill);
+      background: var(--surface-indigo);
+      border: 1px solid var(--surface-indigo-border);
+      gap: 4px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--rounded-pill);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
     .mobile-drawer {
       display: none;
       padding: var(--space-md) var(--space-xl) var(--space-xl);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--nav-border);
       background: var(--canvas);
       flex-direction: column;
       gap: var(--space-sm);
@@ -263,7 +348,7 @@
 
     .btn-primary {
       background: var(--primary);
-      color: var(--ink);
+      color: #ffffff;
       font-size: 17px;
       font-weight: 600;
       border-radius: var(--rounded-sm);
@@ -281,8 +366,9 @@
     }
 
     .btn-white {
-      background: var(--ink);
+      background: #ffffff;
       color: var(--ink-dark);
+      border: 1px solid var(--surface-indigo-border);
       font-size: 16px;
       font-weight: 600;
       border-radius: var(--rounded-lg);
@@ -292,6 +378,7 @@
     .btn-ghost {
       background: var(--surface-indigo);
       color: var(--ink);
+      border: 1px solid var(--surface-indigo-border);
       font-size: 16px;
       font-weight: 500;
       border-radius: var(--rounded-lg);
@@ -301,6 +388,7 @@
     .btn-ghost-sm {
       background: var(--surface-indigo);
       color: var(--ink);
+      border: 1px solid var(--surface-indigo-border);
       font-size: 14px;
       font-weight: 500;
       border-radius: var(--rounded-xs);
@@ -310,7 +398,7 @@
 
     .btn-magenta {
       background: linear-gradient(135deg, var(--magenta), var(--primary));
-      color: var(--ink);
+      color: #ffffff;
       font-size: 15px;
       font-weight: 600;
       border-radius: var(--rounded-sm);
@@ -334,7 +422,7 @@
       align-items: center;
       gap: 8px;
       background: var(--magenta);
-      color: var(--ink);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -396,10 +484,11 @@
     }
 
     .hero-showcase-inner {
-      background: var(--surface-onyx);
+      background: #141840;
+      color: #ffffff;
       border-radius: var(--rounded-xl);
       padding: var(--space-xl);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     /* Full-bleed Blurple Marquee Band */
@@ -425,7 +514,7 @@
       font-weight: 800;
       line-height: 1.05;
       text-transform: uppercase;
-      color: var(--ink);
+      color: #ffffff;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
@@ -455,10 +544,10 @@
       bottom: 20px;
       right: 20px;
       z-index: 950;
-      background: rgba(10, 13, 58, 0.92);
+      background: var(--dock-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--dock-border);
       border-radius: var(--rounded-xl);
       padding: 12px;
       display: flex;
@@ -477,25 +566,28 @@
 
     .panel-indigo {
       background: var(--surface-indigo);
+      border: 1px solid var(--surface-indigo-border);
       border-radius: var(--rounded-xl);
       padding: var(--space-xxl);
     }
 
     .panel-magenta {
       background: linear-gradient(145deg, #9836b8 0%, var(--magenta) 100%);
+      color: #ffffff;
       border-radius: var(--rounded-xl);
       padding: var(--space-xxl);
     }
 
     .panel-black {
-      background: var(--surface-black);
+      background: var(--surface-showcase);
       border-radius: var(--rounded-xl);
       padding: var(--space-section);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--surface-indigo-border);
     }
 
     .panel-blurple {
       background: var(--primary);
+      color: #ffffff;
       border-radius: var(--rounded-xl);
       padding: var(--space-section);
     }
@@ -510,7 +602,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(88, 101, 242, 0.16);
       color: var(--ink);
       margin-bottom: var(--space-sm);
     }
@@ -527,9 +619,9 @@
     .select-input,
     .text-input {
       width: 100%;
-      background: var(--canvas);
+      background: var(--surface-sub);
       color: var(--ink);
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      border: 2px solid var(--surface-indigo-border);
       border-radius: var(--rounded-lg);
       padding: 14px 16px;
       font-family: var(--font-body);
@@ -540,15 +632,15 @@
     .select-input:focus,
     .text-input:focus {
       outline: none;
-      border-color: var(--green);
+      border-color: var(--primary);
     }
 
     .selected-preview {
       margin-top: var(--space-sm);
       padding: var(--space-md);
-      background: rgba(0, 0, 0, 0.35);
+      background: var(--surface-sub);
       border-radius: var(--rounded-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-onyx-border);
       color: var(--ink-soft);
       font-size: 14.5px;
       line-height: 1.6;
@@ -566,8 +658,8 @@
     .step-circle {
       height: 44px;
       border-radius: var(--rounded-md);
-      background: rgba(10, 13, 58, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--surface-sub);
+      border: 1px solid var(--surface-indigo-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -593,14 +685,14 @@
 
     .step-circle.completed {
       background: var(--primary);
-      color: var(--ink);
+      color: #ffffff;
       border-color: var(--primary);
     }
 
     .progress-bar {
       width: 100%;
       height: 12px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(88, 101, 242, 0.16);
       border-radius: var(--rounded-pill);
       overflow: hidden;
       margin: var(--space-sm) 0 var(--space-md);
@@ -616,7 +708,8 @@
 
     /* Current Step Explanation Banner */
     .explanation-banner {
-      background: var(--surface-onyx);
+      background: var(--surface-sub);
+      border: 1px solid var(--surface-onyx-border);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       border-left: 4px solid var(--green);
@@ -641,15 +734,17 @@
 
     .step-section.theme-indigo {
       background: var(--surface-indigo);
+      border-color: var(--surface-indigo-border);
     }
 
     .step-section.theme-magenta {
       background: linear-gradient(145deg, #6228a8 0%, #c83ca7 58%, var(--magenta) 100%);
+      color: #ffffff;
     }
 
     .step-section.theme-black {
-      background: var(--surface-black);
-      border-color: rgba(255, 255, 255, 0.1);
+      background: var(--surface-showcase);
+      border-color: var(--surface-indigo-border);
     }
 
     .step-section.active {
@@ -670,8 +765,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid var(--surface-indigo-border);
       padding: 6px 14px;
       border-radius: var(--rounded-pill);
       font-family: var(--font-display);
@@ -679,6 +774,12 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+    }
+
+    .theme-magenta .step-badge {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
     }
 
     .step-title-text {
@@ -698,10 +799,10 @@
     }
 
     .io-box {
-      background: rgba(10, 13, 58, 0.72);
+      background: var(--surface-sub);
       border-radius: var(--rounded-lg);
       padding: var(--space-xl);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-onyx-border);
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
@@ -719,7 +820,6 @@
 
     .io-box.active {
       border-color: var(--green);
-      background: rgba(35, 39, 42, 0.9);
     }
 
     .io-box h4 {
@@ -745,7 +845,7 @@
     .token {
       background: var(--surface-onyx);
       color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--surface-onyx-border);
       border-radius: var(--rounded-sm);
       padding: 8px 14px;
       font-size: 14px;
@@ -760,6 +860,7 @@
 
     .token.selected {
       background: var(--primary);
+      color: #ffffff;
       border-color: var(--ink);
     }
 
@@ -777,10 +878,11 @@
     }
 
     .encoding-comparison {
-      background: rgba(10, 13, 58, 0.65);
+      background: rgba(10, 13, 58, 0.78);
+      color: #ffffff;
       border-radius: var(--rounded-lg);
       padding: var(--space-xl);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .encoding-comparison h4 {
@@ -797,22 +899,22 @@
       padding: 10px 14px;
       margin: 6px 0;
       border-radius: var(--rounded-sm);
-      background: var(--surface-onyx);
-      color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(35, 39, 42, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .word-item.highlight {
       border-color: var(--green);
-      background: rgba(53, 237, 126, 0.18);
+      background: rgba(53, 237, 126, 0.22);
       transform: translateX(4px);
     }
 
     .position-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
-      color: var(--link);
+      color: #00b0f4;
     }
 
     /* Step 3-0 & 3-3: Multihead */
@@ -823,10 +925,10 @@
     }
 
     .head-box {
-      background: var(--surface-indigo);
+      background: var(--surface-sub);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-indigo-border);
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
@@ -844,11 +946,21 @@
       display: grid;
       gap: 4px;
       justify-content: center;
-      background: rgba(10, 13, 58, 0.72);
+      background: var(--surface-sub);
       padding: var(--space-lg);
       border-radius: var(--rounded-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-onyx-border);
       overflow-x: auto;
+    }
+
+    .theme-magenta .attention-matrix {
+      background: rgba(10, 13, 58, 0.8);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .theme-magenta .matrix-label {
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .attention-cell {
@@ -860,7 +972,7 @@
       border-radius: var(--rounded-xs);
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      color: #ffffff;
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -882,14 +994,8 @@
     }
 
     .masked-cell {
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(236, 72, 189, 0.25),
-        rgba(236, 72, 189, 0.25) 6px,
-        rgba(10, 13, 58, 0.85) 6px,
-        rgba(10, 13, 58, 0.85) 12px
-      ) !important;
-      color: #ffd1f1 !important;
+      background: var(--masked-bg) !important;
+      color: var(--masked-text) !important;
       border: 1px solid rgba(236, 72, 189, 0.55);
     }
 
@@ -927,8 +1033,8 @@
     .esv-item {
       padding: 8px 12px;
       border-radius: var(--rounded-sm);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--surface-onyx);
+      border: 1px solid var(--surface-onyx-border);
+      background: var(--surface-sub);
       color: var(--ink);
       font-size: 13.5px;
       font-weight: 600;
@@ -951,14 +1057,15 @@
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       margin-bottom: var(--space-xl);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-indigo-border);
     }
 
     .formula-code {
       margin-top: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
-      color: var(--green);
+      color: var(--green-ink);
+      font-weight: 600;
     }
 
     .training-controls {
@@ -967,6 +1074,7 @@
       align-items: center;
       gap: var(--space-xl);
       background: var(--surface-indigo);
+      border: 1px solid var(--surface-indigo-border);
       padding: var(--space-xl);
       border-radius: var(--rounded-lg);
       margin: var(--space-lg) 0;
@@ -979,7 +1087,7 @@
 
     .context-panel {
       background: var(--surface-onyx);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--surface-onyx-border);
       border-radius: var(--rounded-lg);
       padding: var(--space-xl);
       margin: var(--space-md) 0;
@@ -1011,13 +1119,13 @@
 
     .hs-box,
     .ctx-box {
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--surface-indigo-border);
       border-radius: var(--rounded-xs);
       padding: 8px 10px;
       display: flex;
       gap: 7px;
       align-items: center;
-      background: rgba(10, 13, 58, 0.65);
+      background: var(--surface-sub);
     }
 
     .vec-dot {
@@ -1044,7 +1152,7 @@
     .weight-bar {
       flex: 1;
       height: 12px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(88, 101, 242, 0.14);
       border-radius: var(--rounded-pill);
       position: relative;
       overflow: hidden;
@@ -1078,7 +1186,7 @@
       background: var(--surface-indigo);
       border-radius: var(--rounded-lg);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--surface-indigo-border);
     }
 
     .faq-trigger {
@@ -1113,7 +1221,7 @@
     /* Footer with Giant Wordmark */
     .footer {
       padding: 64px 0 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid var(--surface-indigo-border);
       margin-top: var(--space-section);
     }
 
@@ -1154,7 +1262,7 @@
       letter-spacing: -0.04em;
       text-transform: uppercase;
       text-align: center;
-      color: rgba(255, 255, 255, 0.14);
+      color: var(--wordmark-color);
       user-select: none;
       overflow: hidden;
       padding-top: 12px;
@@ -1162,22 +1270,35 @@
 
     /* Note Box */
     .note-box {
-      background: rgba(0, 0, 0, 0.28);
+      background: var(--surface-sub);
       border-radius: var(--rounded-lg);
       padding: var(--space-md) var(--space-lg);
       margin-bottom: var(--space-lg);
       font-size: 14.5px;
       line-height: 1.65;
       color: var(--ink-soft);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--surface-onyx-border);
+    }
+
+    .theme-magenta .note-box {
+      background: rgba(10, 13, 58, 0.76);
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .note-box code {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(88, 101, 242, 0.16);
       padding: 2px 6px;
       border-radius: 4px;
-      color: var(--green);
+      color: var(--primary);
+      font-weight: 600;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .theme-magenta .note-box code,
+    html[data-theme="dark"] .note-box code {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--green);
     }
 
     .fade-in {
@@ -1283,6 +1404,10 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="화면 모드 선택">
+          <button type="button" class="theme-btn active" data-theme-option="light" onclick="setTheme('light')">기본모드</button>
+          <button type="button" class="theme-btn" data-theme-option="dark" onclick="setTheme('dark')">다크모드</button>
+        </div>
         <a href="https://github.com/roughkyo/home" target="_blank" rel="noreferrer" class="btn btn-ghost-sm">
           roughkyo/home
         </a>
@@ -1299,6 +1424,10 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
+      <div class="theme-switch" role="group" aria-label="모바일 화면 모드 선택" style="align-self:flex-start;">
+        <button type="button" class="theme-btn active" data-theme-option="light" onclick="setTheme('light')">기본모드</button>
+        <button type="button" class="theme-btn" data-theme-option="dark" onclick="setTheme('dark')">다크모드</button>
+      </div>
       <a href="#lab" onclick="toggleMobileNav()">시뮬레이션 제어판</a>
       <a href="#section-0" onclick="toggleMobileNav()">8단계 실습</a>
       <a href="#faq" onclick="toggleMobileNav()">핵심 개념 FAQ</a>
@@ -1424,7 +1553,7 @@
 
       <!-- Live Progress Panel -->
       <div class="panel-indigo">
-        <span class="eyebrow-pill" style="background:var(--primary);">Live Progress</span>
+        <span class="eyebrow-pill" style="background:var(--primary); color:#ffffff;">Live Progress</span>
         <h2 class="section-display" style="font-size:clamp(24px, 2.8vw, 34px);">진행 상황 (8 Steps)</h2>
         <div class="step-counter">
           <button type="button" class="step-circle" id="step-0" onclick="jumpToStep(0)" title="1단계: 인코더-디코더">1</button>
@@ -1439,7 +1568,7 @@
         <div class="progress-bar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div id="currentStep" style="font-weight:700; font-size:16px; color:var(--green);">
+        <div id="currentStep" style="font-weight:700; font-size:16px; color:var(--green-ink);">
           단계별 시뮬레이션을 시작하세요!
         </div>
 
@@ -1542,7 +1671,7 @@
           <div class="esv-header">
             <div style="color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px;">Input</div>
             <div style="color:var(--magenta); border-bottom:2px solid var(--magenta); padding-bottom:4px;">Score 1</div>
-            <div style="color:var(--green); border-bottom:2px solid var(--green); padding-bottom:4px;">Score 2</div>
+            <div style="color:var(--green-ink); border-bottom:2px solid var(--green-ink); padding-bottom:4px;">Score 2</div>
           </div>
           <p style="text-align:center; color:var(--ink-soft); font-size:14px; margin:8px 0 4px;">
             왼쪽 Input 열에서 단어를 클릭하면 두 헤드(Score 1 / Score 2)의 가장 강한 연결 2개가 곡선으로 표시됩니다.
@@ -1587,7 +1716,7 @@
       <section class="step-section theme-black" id="section-6">
         <div class="step-header">
           <div>
-            <span class="step-badge" style="border-color:var(--green); color:var(--green);">Step 07 · Training Loop</span>
+            <span class="step-badge" style="border-color:var(--green-ink); color:var(--green-ink);">Step 07 · Training Loop</span>
             <h3 class="step-title-text">4단계: 학습 전·후 인코더의 멀티헤드 셀프 어텐션 패턴 변화</h3>
           </div>
           <button type="button" class="btn btn-ghost-sm" onclick="jumpToStep(6)">이 단계 실행</button>
@@ -1616,8 +1745,8 @@
           </div>
         </div>
 
-        <div id="contextAfter" class="context-panel" style="display:none; border-color:var(--green);">
-          <div class="context-title" style="color:var(--green);">학습 후: Hidden State · a(가중치) · 각 항의 가중합 → C(context vector)</div>
+        <div id="contextAfter" class="context-panel" style="display:none; border-color:var(--green-ink);">
+          <div class="context-title" style="color:var(--green-ink);">학습 후: Hidden State · a(가중치) · 각 항의 가중합 → C(context vector)</div>
           <div id="contextAfterGrid" class="context-grid"></div>
         </div>
       </section>
@@ -1641,7 +1770,7 @@
     <!-- FAQ Accordion -->
     <section id="faq" class="faq-section">
       <div style="margin-bottom:12px;">
-        <span class="eyebrow-pill" style="background:var(--magenta);">Quick Reference</span>
+        <span class="eyebrow-pill" style="background:var(--magenta); color:#ffffff;">Quick Reference</span>
         <h2 class="section-display">어텐션 메커니즘 핵심 FAQ</h2>
       </div>
 
@@ -2246,8 +2375,8 @@ async function executeMHAnySentence() {
   const heads = [
     { name: 'Head 1: 문법 구조', color: '#ec48bd', focus: 'syntax' },
     { name: 'Head 2: 의미 관계', color: '#5865f2', focus: 'semantic' },
-    { name: 'Head 3: 위치 정보', color: '#35ed7e', focus: 'position' },
-    { name: 'Head 4: 문맥 흐름', color: '#00b0f4', focus: 'context' }
+    { name: 'Head 3: 위치 정보', color: 'var(--green-ink)', focus: 'position' },
+    { name: 'Head 4: 문맥 흐름', color: 'var(--link)', focus: 'context' }
   ];
 
   for (let headIndex = 0; headIndex < heads.length; headIndex++) {
@@ -2369,9 +2498,9 @@ async function executeEncoderSelfMH() {
       const row = Number(el.getAttribute('data-index'));
       __selectedRow = row;
       colInput.querySelectorAll('.esv-input').forEach(n => {
-        n.style.borderColor = 'rgba(255,255,255,0.16)';
-        n.style.background = 'var(--surface-onyx)';
-        n.style.color = '#ffffff';
+        n.style.borderColor = 'var(--surface-onyx-border)';
+        n.style.background = 'var(--surface-sub)';
+        n.style.color = 'var(--ink)';
       });
       el.style.borderColor = '#35ed7e';
       el.style.background = '#5865f2';
@@ -2391,8 +2520,8 @@ function updateMHSelfHighlights(row, head1, head2) {
   const s1Items = document.querySelectorAll('#esvScore1 .esv-s1-item');
   const s2Items = document.querySelectorAll('#esvScore2 .esv-s2-item');
   const N = s1Items.length;
-  s1Items.forEach(el => { el.style.background = 'var(--surface-onyx)'; el.style.color = '#ffffff'; });
-  s2Items.forEach(el => { el.style.background = 'var(--surface-onyx)'; el.style.color = '#ffffff'; });
+  s1Items.forEach(el => { el.style.background = 'var(--surface-sub)'; el.style.color = 'var(--ink)'; });
+  s2Items.forEach(el => { el.style.background = 'var(--surface-sub)'; el.style.color = 'var(--ink)'; });
   if (row == null || !head1 || !head2) return;
 
   for (let j = 0; j < N; j++) {
@@ -2400,10 +2529,13 @@ function updateMHSelfHighlights(row, head1, head2) {
     const v2 = j === row ? 0 : (head2[row]?.[j] || 0);
     const a1 = Math.min(0.18 + v1 * 0.8, 0.92);
     const a2 = Math.min(0.18 + v2 * 0.8, 0.92);
-    if (v1 > 0) s1Items[j].style.background = `rgba(236, 72, 189, ${a1})`;
+    if (v1 > 0) {
+      s1Items[j].style.background = `rgba(236, 72, 189, ${a1})`;
+      if (a1 > 0.45) s1Items[j].style.color = '#ffffff';
+    }
     if (v2 > 0) {
       s2Items[j].style.background = `rgba(53, 237, 126, ${a2})`;
-      if (a2 > 0.55) s2Items[j].style.color = '#000000';
+      if (a2 > 0.45) s2Items[j].style.color = '#000000';
     }
   }
 }
@@ -2529,7 +2661,7 @@ async function executeCrossMultiHead() {
   const headBox = document.createElement('div');
   headBox.className = 'head-box';
   headBox.innerHTML = `
-    <div class="head-title" style="color:var(--green)">Cross Attention (Encoder ↔ Decoder)</div>
+    <div class="head-title" style="color:var(--green-ink)">Cross Attention (Encoder ↔ Decoder)</div>
     <div class="tokens-row" id="cross-tokens"></div>
     <div class="attention-matrix" id="cross-matrix"></div>
   `;
@@ -2882,11 +3014,11 @@ function renderContextPanel(phase, W, V, i) {
     lb.className = 'ctx-label';
     lb.textContent = tokens[r] || `토큰${r + 1}`;
     if (isAfter && r === maxIdx) {
-      lb.style.border = '2px solid #35ed7e';
+      lb.style.border = '2px solid var(--green-ink)';
       lb.style.borderRadius = '8px';
       lb.style.padding = '4px 8px';
-      lb.style.background = 'rgba(53,237,126,0.18)';
-      lb.style.color = '#35ed7e';
+      lb.style.background = 'var(--ctx-highlight-bg)';
+      lb.style.color = 'var(--ctx-highlight-text)';
     }
     grid.appendChild(lb);
 
@@ -2972,7 +3104,7 @@ function renderContextPanel(phase, W, V, i) {
 
   for (let c = 0; c < 5; c++) grid.appendChild(document.createElement('div'));
   const label = document.createElement('div');
-  label.style.color = isAfter ? '#35ed7e' : '#00b0f4';
+  label.style.color = isAfter ? 'var(--green-ink)' : 'var(--link)';
   label.style.fontWeight = '700';
   label.style.fontSize = '13px';
   label.textContent = 'C (context vector)';
@@ -3043,8 +3175,29 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// 초기 문단 미리보기 표시
+function setTheme(mode) {
+  const theme = mode === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  try {
+    localStorage.setItem('attension_theme', theme);
+  } catch (e) {}
+  document.querySelectorAll('[data-theme-option]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-theme-option') === theme);
+  });
+}
+
+function initTheme() {
+  let saved = 'light';
+  try {
+    const v = localStorage.getItem('attension_theme');
+    if (v === 'dark' || v === 'light') saved = v;
+  } catch (e) {}
+  setTheme(saved);
+}
+
+// 초기 테마(기본값: 기본모드) 및 문단 미리보기 표시
 window.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   loadSelectedText();
 });
 </script>
